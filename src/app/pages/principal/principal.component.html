@@ -1,0 +1,47 @@
+<div class="pagina-principal">
+
+  <!-- Barra superior -->
+  <header class="barra-superior">
+    <div class="logo-header">🛒 TiendaApp</div>
+    <div class="info-usuario">
+      <span>👤 {{ nombreUsuario }}</span>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="contenido">
+
+    <!-- Tarjeta de bienvenida -->
+    <div class="tarjeta-bienvenida">
+      <div class="emoji-bienvenida">🎉</div>
+      <h1>¡Bienvenido, <span class="nombre-resaltado">{{ nombreUsuario }}</span>!</h1>
+      <p>Has ingresado correctamente al sistema de gestión de tienda.</p>
+    </div>
+
+    <!-- Titulo de opciones -->
+    <h2 class="titulo-opciones">¿Qué deseas hacer hoy?</h2>
+
+    <!-- Opciones del menu -->
+    <div class="opciones-menu">
+
+      <!-- Opcion Buscar Producto -->
+      <div class="opcion-card" (click)="irBuscador()">
+        <div class="opcion-icono">🔍</div>
+        <h3>Buscar Producto</h3>
+        <p>Ingresa un código para consultar información de un producto</p>
+        <button class="boton-opcion boton-azul">Ir al Buscador →</button>
+      </div>
+
+      <!-- Opcion Salir -->
+      <div class="opcion-card opcion-salir" (click)="salirDelSistema()">
+        <div class="opcion-icono">🚪</div>
+        <h3>Salir del Sistema</h3>
+        <p>Cerrar sesión y regresar a la pantalla de inicio</p>
+        <button class="boton-opcion boton-rojo">Salir →</button>
+      </div>
+
+    </div>
+
+  </main>
+
+</div>

@@ -1,0 +1,87 @@
+<div class="pagina-buscador">
+
+  <!-- Barra superior -->
+  <header class="barra-superior">
+    <div class="logo-header">🛒 TiendaApp</div>
+    <button class="boton-regresar" (click)="regresar()">← Regresar</button>
+  </header>
+
+  <!-- Contenido -->
+  <main class="contenido">
+
+    <!-- Titulo -->
+    <div class="titulo-seccion">
+      <div class="icono-busqueda">🔍</div>
+      <h1>Buscador de Productos</h1>
+      <p>Ingresa el código del producto para ver su información</p>
+    </div>
+
+    <!-- Formulario de busqueda -->
+    <div class="caja-busqueda">
+      <div class="fila-busqueda">
+        <input
+          type="text"
+          placeholder="Ej: P001, P002, P003..."
+          [(ngModel)]="codigoBusqueda"
+          (keyup.enter)="buscarProducto()"
+          class="input-codigo"
+        />
+        <button class="boton-buscar" (click)="buscarProducto()" [disabled]="cargando">
+          <span *ngIf="!cargando">🔍 Buscar</span>
+          <span *ngIf="cargando">Buscando...</span>
+        </button>
+        <button class="boton-limpiar" (click)="limpiarBusqueda()">✕ Limpiar</button>
+      </div>
+
+      <!-- Codigos de prueba -->
+      <div class="codigos-prueba">
+        Códigos disponibles:
+        <span class="tag-codigo" (click)="codigoBusqueda='P001'; buscarProducto()">P001</span>
+        <span class="tag-codigo" (click)="codigoBusqueda='P002'; buscarProducto()">P002</span>
+        <span class="tag-codigo" (click)="codigoBusqueda='P003'; buscarProducto()">P003</span>
+        <span class="tag-codigo" (click)="codigoBusqueda='P004'; buscarProducto()">P004</span>
+        <span class="tag-codigo" (click)="codigoBusqueda='P005'; buscarProducto()">P005</span>
+      </div>
+    </div>
+
+    <!-- Mensaje de error -->
+    <div class="mensaje-error" *ngIf="mensajeError">
+      ⚠️ {{ mensajeError }}
+    </div>
+
+    <!-- Resultado del producto -->
+    <div class="tarjeta-producto" *ngIf="producto">
+      <div class="producto-header">
+        <div class="producto-icono">📦</div>
+        <div>
+          <h2 class="producto-nombre">{{ producto.nombre }}</h2>
+          <span class="producto-codigo">Código: {{ producto.codigo }}</span>
+        </div>
+      </div>
+
+      <div class="producto-datos">
+        <div class="dato">
+          <span class="dato-label">📝 Descripción</span>
+          <span class="dato-valor">{{ producto.descripcion }}</span>
+        </div>
+        <div class="dato">
+          <span class="dato-label">💰 Precio</span>
+          <span class="dato-valor precio">S/. {{ producto.precio | number:'1.2-2' }}</span>
+        </div>
+        <div class="dato">
+          <span class="dato-label">📊 Stock disponible</span>
+          <span class="dato-valor" [class.stock-bajo]="producto.stock < 5">
+            {{ producto.stock }} unidades
+            <span *ngIf="producto.stock < 5"> ⚠️ Stock bajo</span>
+          </span>
+        </div>
+        <div class="dato">
+          <span class="dato-label">🆔 ID interno</span>
+          <span class="dato-valor">#{{ producto.id }}</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+</div>

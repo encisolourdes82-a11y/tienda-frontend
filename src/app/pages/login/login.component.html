@@ -1,0 +1,76 @@
+<div class="pagina-login">
+
+  <!-- Fondo decorativo -->
+  <div class="fondo-decorativo">
+    <div class="circulo circulo-1"></div>
+    <div class="circulo circulo-2"></div>
+    <div class="circulo circulo-3"></div>
+  </div>
+
+  <!-- Tarjeta de login -->
+  <div class="tarjeta-login">
+
+    <!-- Logo e icono -->
+    <div class="icono-tienda">🛒</div>
+    <h1 class="titulo">TiendaApp</h1>
+    <p class="subtitulo">Ingresa tus credenciales para continuar</p>
+
+    <!-- Formulario -->
+    <div class="formulario">
+
+      <!-- Campo usuario -->
+      <div class="campo">
+        <label for="usuario">Usuario</label>
+        <div class="input-con-icono">
+          <span class="icono-input">👤</span>
+          <input
+            id="usuario"
+            type="text"
+            placeholder="Ingresa tu usuario"
+            [(ngModel)]="username"
+            (keyup.enter)="iniciarSesion()"
+          />
+        </div>
+      </div>
+
+      <!-- Campo contraseña -->
+      <div class="campo">
+        <label for="password">Contraseña</label>
+        <div class="input-con-icono">
+          <span class="icono-input">🔒</span>
+          <input
+            id="password"
+            type="password"
+            placeholder="Ingresa tu contraseña"
+            [(ngModel)]="password"
+            (keyup.enter)="iniciarSesion()"
+          />
+        </div>
+      </div>
+
+      <!-- Mensaje de error -->
+      <div class="mensaje-error" *ngIf="mensajeError">
+        ⚠️ {{ mensajeError }}
+      </div>
+
+      <!-- Boton de login -->
+      <button
+        class="boton-login"
+        (click)="iniciarSesion()"
+        [disabled]="cargando"
+      >
+        <span *ngIf="!cargando">Ingresar al Sistema</span>
+        <span *ngIf="cargando">Verificando... ⏳</span>
+      </button>
+
+    </div>
+
+    <!-- Usuarios de prueba -->
+    <div class="usuarios-prueba">
+      <p>👥 Usuarios de prueba:</p>
+      <p><strong>admin</strong> / admin123</p>
+      <p><strong>maria</strong> / maria456</p>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,145 @@
+/* ===== PAGINA COMPLETA ===== */
+.pagina-principal {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf0 100%);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== BARRA SUPERIOR ===== */
+.barra-superior {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+}
+
+.logo-header {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #e94560;
+}
+
+.info-usuario {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.8);
+}
+
+/* ===== CONTENIDO ===== */
+.contenido {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* ===== TARJETA BIENVENIDA ===== */
+.tarjeta-bienvenida {
+  background: linear-gradient(135deg, #1a1a2e, #0f3460);
+  color: white;
+  border-radius: 20px;
+  padding: 35px;
+  text-align: center;
+  margin-bottom: 35px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  animation: aparecer 0.5s ease-out;
+}
+
+.emoji-bienvenida {
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+.tarjeta-bienvenida h1 {
+  font-size: 1.8rem;
+  margin: 0 0 10px 0;
+}
+
+.nombre-resaltado {
+  color: #e94560;
+}
+
+.tarjeta-bienvenida p {
+  color: rgba(255,255,255,0.7);
+  margin: 0;
+}
+
+/* ===== TITULO OPCIONES ===== */
+.titulo-opciones {
+  text-align: center;
+  color: #333;
+  font-size: 1.3rem;
+  margin-bottom: 25px;
+}
+
+/* ===== OPCIONES DEL MENU ===== */
+.opciones-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.opcion-card {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+  animation: aparecer 0.5s ease-out;
+}
+
+.opcion-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  border-color: #e94560;
+}
+
+.opcion-icono {
+  font-size: 50px;
+  margin-bottom: 15px;
+}
+
+.opcion-card h3 {
+  font-size: 1.2rem;
+  color: #1a1a2e;
+  margin: 0 0 10px 0;
+}
+
+.opcion-card p {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0 0 20px 0;
+  line-height: 1.5;
+}
+
+/* ===== BOTONES ===== */
+.boton-opcion {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  pointer-events: none;
+}
+
+.boton-azul {
+  background: linear-gradient(135deg, #0f3460, #1a1a2e);
+  color: white;
+}
+
+.boton-rojo {
+  background: linear-gradient(135deg, #e94560, #c41e3a);
+  color: white;
+}
+
+/* ===== ANIMACION ===== */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
